@@ -101,3 +101,60 @@ h1 {
     color: white;
     background-color: #ef4444;
 }
+
+/* 하단 카운터 영역 스타일 */
+.todo-counter {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.9rem;
+    color: #888;
+    font-weight: 500;
+}
+
+.todo-counter span {
+    font-weight: bold;
+    color: #555;
+}
+
+.todo-checkbox {
+    /* 브라우저 기본 체크박스 외형을 완전히 지웁니다. */
+    appearance: none;
+    -webkit-appearance: none;
+    
+    width: 22px;
+    height: 22px;
+    border: 2px solid #b0b0b0;
+    border-radius: 50%; /* 완전한 동그라미로 만듦 */
+    outline: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    background-color: #fff;
+}
+
+/* 체크박스에 마우스를 올렸을 때 효과 */
+.todo-checkbox:hover {
+    border-color: #2563eb;
+}
+
+/* 체크박스가 선택(checked)되었을 때 스타일 */
+.todo-checkbox:checked {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+/* 체크박스가 선택되었을 때 내부에 나타날 가상 체크 표시(✓) */
+.todo-checkbox:checked::before {
+    content: "✓";
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.todo-content {
+    display: flex;
+    align-items: center; /* 체크박스와 텍스트의 수직 중앙 정렬 */
+    gap: 12px;           /* 체크박스와 텍스트 사이의 간격 */
+}
