@@ -75,9 +75,19 @@ h1 {
 }
 
 /* 완료된 할 일 */
-.todo-item.done span {
-    color: #999;
-    text-decoration: line-through;
+.todo-item.done  {
+    .todo-text{
+        color: #999;
+        text-decoration: line-through;
+    }
+
+    /* 완료 버튼도 체크되었을 때 색 변경 */
+    .done-button{
+        border: 1px solid #d1d5db;
+        color: #9ca3af;
+        background-color: #f3f4f6;
+    }
+    
 }
 
 /* 완료, 삭제 버튼 영역 */
@@ -94,7 +104,8 @@ h1 {
 }
 
 .done-button {
-    background-color: #e5e7eb;
+    color: white;
+    background-color: #2563eb;
 }
 
 .delete-button {
@@ -117,14 +128,14 @@ h1 {
 }
 
 .todo-checkbox {
-    /* 브라우저 기본 체크박스 외형을 완전히 지웁니다. */
+    /* 브라우저 기본 체크박스 외형을 완전히 지우기 */
     appearance: none;
     -webkit-appearance: none;
     
     width: 22px;
     height: 22px;
     border: 2px solid #b0b0b0;
-    border-radius: 50%; /* 완전한 동그라미로 만듦 */
+    border-radius: 50%; /* 완전한 동그라미 */
     outline: none;
     cursor: pointer;
     display: inline-flex;

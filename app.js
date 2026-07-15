@@ -51,6 +51,7 @@ function addTodo(todoText) {
 
     // 할 일 내용이 들어갈 span 태그를 만든다.
     const todoTextSpan = document.createElement("span");
+    todoTextSpan.className = "todo-text";
 
     // textContent를 사용하면 입력한 문자를 그대로 표시한다.
     // 예: <h1>테스트</h1>를 입력해도 HTML 태그로 실행되지 않는다.
