@@ -169,3 +169,34 @@ h1 {
     align-items: center; /* 체크박스와 텍스트의 수직 중앙 정렬 */
     gap: 12px;           /* 체크박스와 텍스트 사이의 간격 */
 }
+
+/* 빈 목록 안내 메시지 스타일 */
+.empty-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+    text-align: center;
+    color: #666; /* 차분한 텍스트 색상 */
+}
+
+/* 클립보드 모양 아이콘 */
+.empty-icon {
+    font-size: 3.5rem; /* 아이콘 크기 */
+    margin-bottom: 16px;
+    opacity: 0.5; /* 살짝 투명하게 처리 */
+}
+
+.empty-message h2 {
+    margin: 0 0 8px 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.empty-message p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #888;
+}

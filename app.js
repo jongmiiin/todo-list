@@ -8,6 +8,8 @@ const totalCountEl = document.querySelector("#totalCount");
 const doneCountEl = document.querySelector("#doneCount");
 const remainCountEl = document.querySelector("#remainCount");
 
+const emptyMessage = document.querySelector("#emptyMessage");
+
 // 폼이 제출될 때 실행된다.
 todoForm.addEventListener("submit", function (event) {
     // form 태그는 기본적으로 제출 시 화면을 새로고침한다.
@@ -20,12 +22,16 @@ todoForm.addEventListener("submit", function (event) {
     // 입력값이 비어 있으면 경고창을 보여 주고 함수를 종료한다.
     if (todoText === "") {
         alert("할 일을 입력하세요.");
-    todoInput.focus();
-    return;
+        todoInput.focus();
+        return;
     }
 
     // 입력한 내용을 목록에 추가한다.
     addTodo(todoText);
+
+    // 할 일을 추가하기 시작하면 새로고침 경고 메시지를 숨김
+    sessionStorage.removeItem("wasRefreshed");
+    emptyMessage.computedStyleMap.display = "none";
     
     // 입력창을 비운다.
     todoInput.value = "";
@@ -127,4 +133,23 @@ function updateCounter() {
     totalCountEl.textContent = totalItems;
     doneCountEl.textContent = doneItems;
     remainCountEl.textContent = remainItems;
+
+    // 사용자가 목록을 지워서 0개가 되었을 때는 안내문이 뜨지 않음
+    if (totalItems > 0) {
+        emptyMessage.style.display = "none";
+    }
+}
+
+// 페이지가 새로고침 되었는지 감지하는 부분
+// 브라우저가 화면을 그릴 때(performance.navigation) 새로고침 타입인지 체크
+if (performance.getEntriesByType("navigation")[0].type === "reload") {
+    // 새로고침된 것이 맞다면 세션 저장소에 흔적을 남김
+    sessionStorage.setItem("wasRefreshed", "true");
+}
+
+// 페이지가 로드되었을 때, 새로고침 흔적이 남아있다면 안내문
+if (sessionStorage.getItem("wasRefreshed") === "true") {
+    emptyMessage.style.display = "flex";
+} else {
+    emptyMessage.style.display = "none";
 }
